@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "The Dark Tides",
+  "version": "1.6.48",
+  "identifier": "com.thedarktides.launcher",
+  "build": {
+    "frontendDist": "ui",
+    "beforeBuildCommand": "",
+    "beforeDevCommand": ""
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Tides Downloader",
+        "width": 960,
+        "height": 600,
+        "minWidth": 820,
+        "minHeight": 520,
+        "maximized": false,
+        "fullscreen": false,
+        "decorations": true,
+        "transparent": false,
+        "resizable": true,
+        "center": true,
+        "theme": "Dark",
+        "devtools": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "resources": [],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      }
+    }
+  }
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura AI — Intelligence Redefined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#050508;--navy:#080e1c;
+  --accent:#4a90ff;--accent2:#7db8ff;
+  --text:#f0f4ff;--muted:rgba(200,220,255,.58);--dim:rgba(150,180,255,.35);
+  --glass:rgba(8,16,40,.65);--gb:rgba(80,130,255,.14);--gbL:rgba(120,170,255,.18);
+  --r:18px;--r2:12px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',-apple-system,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6}
+#bg{position:fixed;inset:0;pointer-events:none;z-index:0}
+.page{position:relative;z-index:1}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 48px;height:66px;display:flex;align-items:center;gap:32px}
+.nav-bg{position:absolute;inset:0;background:rgba(4,6,18,.78);backdrop-filter:blur(28px) saturate(1.5);-webkit-backdrop-filter:blur(28px) saturate(1.5);border-bottom:1px solid rgba(80,130,255,.09);box-shadow:0 1px 0 rgba(120,170,255,.05)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;position:relative;z-index:1;flex-shrink:0}
+.logo-mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#1a4fff,#5ba2ff);display:flex;align-items:center;justify-content:center;box-shadow:0 0 24px rgba(74,144,255,.38)}
+.logo-mark svg{width:15px;height:15px}
+.logo-name{font-size:17px;font-weight:800;letter-spacing:-.3px;color:var(--text)}
+.nav-links{flex:1;display:flex;justify-content:center;gap:2px;position:relative;z-index:1}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:7px 15px;border-radius:8px;transition:all .18s}
+.nav-links a:hover{color:var(--text);background:rgba(80,130,255,.08)}
+.nav-end{position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.btn-ghost{font-size:13.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:9px;transition:all .18s}
+.btn-ghost:hover{color:var(--text)}
+.btn-nav{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#fff;text-decoration:none;padding:9px 20px;border-radius:10px;background:linear-gradient(135deg,#1a4fff,#3d80ff);box-shadow:0 0 24px rgba(30,80,255,.32),inset 0 1px 0 rgba(255,255,255,.14);transition:all .2s;border:none;cursor:pointer}
+.btn-nav:hover{background:linear-gradient(135deg,#2455ff,#4d8fff);box-shadow:0 0 36px rgba(30,80,255,.48),inset 0 1px 0 rgba(255,255,255,.18);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{padding:172px 48px 100px;text-align:center;max-width:1180px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:6px 16px 6px 10px;border-radius:999px;border:1px solid rgba(80,130,255,.22);background:rgba(12,24,64,.65);backdrop-filter:blur(12px);font-size:12px;font-weight:600;color:var(--accent2);letter-spacing:.2px;margin-bottom:36px;animation:up .8s ease both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent);animation:blink 2.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.75)}}
+h1{font-size:clamp(54px,8.5vw,100px);font-weight:900;line-height:1.0;letter-spacing:-3px;margin-bottom:28px;animation:up .8s .08s ease both}
+.h1-white{display:block;color:var(--text)}
+.h1-blue{display:block;background:linear-gradient(130deg,#4a90ff 0%,#a8d0ff 45%,#6baeff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(15px,2.2vw,19px);font-weight:400;color:var(--muted);max-width:540px;margin:0 auto 48px;line-height:1.68;animation:up .8s .16s ease both}
+.hero-cta{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:80px;animation:up .8s .24s ease both}
+.btn-hero{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#fff;text-decoration:none;padding:14px 28px;border-radius:14px;background:linear-gradient(135deg,#1540ff,#3d72ff 60%,#5a90ff);box-shadow:0 0 52px rgba(20,60,255,.40),inset 0 1px 0 rgba(255,255,255,.16),0 4px 24px rgba(0,0,0,.40);transition:all .25s;border:none;cursor:pointer}
+.btn-hero:hover{background:linear-gradient(135deg,#1f4cff,#4d80ff 60%,#6a9eff);box-shadow:0 0 70px rgba(20,60,255,.55),inset 0 1px 0 rgba(255,255,255,.20),0 6px 32px rgba(0,0,0,.50);transform:translateY(-2px)}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;padding:14px 24px;border-radius:14px;border:1px solid rgba(80,130,255,.18);background:rgba(8,16,40,.55);backdrop-filter:blur(12px);transition:all .25s}
+.btn-outline:hover{color:var(--text);border-color:rgba(120,170,255,.32);background:rgba(12,24,60,.72);transform:translateY(-1px)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── MOCKUP ── */
+.mockup-wrap{position:relative;max-width:880px;margin:0 auto;animation:up .8s .32s ease both}
+.mockup-bloom{position:absolute;bottom:-70px;left:50%;transform:translateX(-50%);width:65%;height:130px;background:radial-gradient(ellipse at center,rgba(25,70,255,.26),transparent 70%);filter:blur(22px);pointer-events:none}
+.mockup{border-radius:20px;border:1px solid rgba(80,130,255,.18);background:rgba(5,8,20,.92);backdrop-filter:blur(20px);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.04),0 36px 90px rgba(0,0,0,.64),0 0 60px rgba(18,55,200,.10),inset 0 1px 0 rgba(120,170,255,.07);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.mockup-bar{display:flex;align-items:center;gap:12px;padding:15px 20px;border-bottom:1px solid rgba(80,130,255,.08);background:rgba(6,10,26,.65)}
+.dots{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot:nth-child(1){background:#ff5f57;opacity:.8}
+.dot:nth-child(2){background:#ffbd2e;opacity:.8}
+.dot:nth-child(3){background:#28c840;opacity:.8}
+.bar-title{font-size:11.5px;color:rgba(140,175,255,.42);font-weight:500;letter-spacing:.3px}
+.mockup-body{display:grid;grid-template-columns:210px 1fr;height:360px}
+.sidebar{border-right:1px solid rgba(80,130,255,.07);padding:18px 12px;background:rgba(4,7,18,.45);display:flex;flex-direction:column;gap:3px}
+.si{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:9px;font-size:11.5px;font-weight:500;color:rgba(140,175,255,.45)}
+.si.on{background:rgba(28,58,175,.20);color:rgba(175,210,255,.88);border:1px solid rgba(60,120,255,.15)}
+.si-ic{width:15px;height:15px;border-radius:4px;background:rgba(80,130,255,.18);flex-shrink:0}
+.si.on .si-ic{background:rgba(80,130,255,.42)}
+.mcontent{padding:22px;overflow:hidden}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:18px}
+.sc{padding:15px;border-radius:11px;border:1px solid rgba(80,130,255,.09);background:rgba(8,14,40,.55)}
+.sc-l{font-size:9.5px;font-weight:700;color:rgba(140,175,255,.42);letter-spacing:.5px;text-transform:uppercase;margin-bottom:7px}
+.sc-v{font-size:21px;font-weight:800;color:rgba(195,218,255,.90);letter-spacing:-.5px;line-height:1}
+.sc-c{font-size:9.5px;font-weight:700;color:#3ddc84;margin-top:4px}
+.chart-area{position:relative;padding:15px;border-radius:11px;border:1px solid rgba(80,130,255,.09);background:rgba(8,14,40,.55);height:152px;display:flex;align-items:flex-end;gap:5px;overflow:hidden}
+.bar{flex:1;border-radius:3px 3px 0 0;background:linear-gradient(180deg,rgba(74,144,255,.68),rgba(28,58,200,.28));animation:grow 1s ease both}
+@keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+.chart-fog{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,14,40,.55))}
+
+/* ── STATS BAND ── */
+.band{border-top:1px solid rgba(80,130,255,.07);border-bottom:1px solid rgba(80,130,255,.07);padding:72px 48px}
+.band-grid{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center}
+.bn{font-size:50px;font-weight:900;letter-spacing:-2.5px;background:linear-gradient(135deg,#fff,var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.bd{font-size:13px;color:var(--muted);font-weight:500;margin-top:8px}
+
+/* ── SECTIONS ── */
+.sec{max-width:1180px;margin:0 auto;padding:110px 48px}
+.sec-tag{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;text-align:center;margin-bottom:14px}
+.sec-h{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-1.6px;line-height:1.08;text-align:center;margin-bottom:18px;color:var(--text)}
+.sec-p{font-size:16px;color:var(--muted);text-align:center;max-width:510px;margin:0 auto 60px;line-height:1.68}
+
+/* ── FEATURE CARDS ── */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{padding:30px;border-radius:var(--r);border:1px solid var(--gb);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.26),inset 0 1px 0 rgba(120,170,255,.05);transition:all .3s ease;position:relative;overflow:hidden}
+.feat::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(100,160,255,.22),transparent)}
+.feat:hover{border-color:rgba(100,160,255,.24);box-shadow:0 18px 50px rgba(0,0,0,.36),0 0 36px rgba(18,58,200,.07),inset 0 1px 0 rgba(140,190,255,.09);transform:translateY(-5px)}
+.feat-icon{width:46px;height:46px;border-radius:13px;background:rgba(20,58,195,.16);border:1px solid rgba(80,130,255,.18);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.feat-icon svg{width:21px;height:21px;color:var(--accent2)}
+.feat-h{font-size:16px;font-weight:700;color:var(--text);margin-bottom:10px;letter-spacing:-.25px}
+.feat-p{font-size:13.5px;color:var(--muted);line-height:1.72}
+
+/* ── INTEGRATIONS ── */
+.int-sec{padding:90px 48px;text-align:center}
+.int-grid{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;max-width:860px;margin:0 auto}
+.chip{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:11px;border:1px solid rgba(80,130,255,.13);background:rgba(8,16,40,.60);backdrop-filter:blur(12px);font-size:13px;font-weight:600;color:rgba(175,208,255,.68);transition:all .22s;cursor:default}
+.chip:hover{border-color:rgba(100,160,255,.28);color:rgba(210,230,255,.90);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.26)}
+.chip-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.7}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testi{padding:28px;border-radius:var(--r);border:1px solid var(--gb);background:var(--glass);backdrop-filter:blur(20px);position:relative;overflow:hidden}
+.testi::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(100,160,255,.16),transparent)}
+.testi-q{font-size:14px;color:rgba(195,218,255,.72);line-height:1.74;margin-bottom:24px;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:12px}
+.avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#1a4fff,#5ba2ff);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;flex-shrink:0}
+.av-name{font-size:13px;font-weight:700;color:var(--text)}
+.av-role{font-size:11px;color:var(--dim)}
+
+/* ── CTA ── */
+.cta-sec{padding:110px 48px 150px;text-align:center;position:relative}
+.cta-bloom{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:580px;height:280px;background:radial-gradient(ellipse,rgba(18,55,245,.11),transparent 70%);filter:blur(44px);pointer-events:none}
+.cta-card{position:relative;max-width:680px;margin:0 auto;padding:62px 48px;border-radius:26px;border:1px solid rgba(80,130,255,.18);background:rgba(5,10,28,.78);backdrop-filter:blur(24px);box-shadow:0 36px 90px rgba(0,0,0,.50),0 0 72px rgba(14,48,200,.09),inset 0 1px 0 rgba(120,170,255,.07);overflow:hidden}
+.cta-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(120,180,255,.28),transparent)}
+.cta-h{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-1.5px;color:var(--text);margin-bottom:16px;line-height:1.08}
+.cta-p{font-size:16px;color:var(--muted);max-width:420px;margin:0 auto 38px;line-height:1.66}
+.cta-btns{display:flex;align-items:center;justify-content:center;gap:13px;flex-wrap:wrap}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid rgba(80,130,255,.07);padding:44px 48px;max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.ft-links{display:flex;gap:24px}
+.ft-links a{font-size:12.5px;color:var(--dim);text-decoration:none;transition:color .18s}
+.ft-links a:hover{color:var(--muted)}
+.ft-copy{font-size:12px;color:rgba(90,120,190,.38)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .72s ease,transform .72s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .feat-grid,.testi-grid{grid-template-columns:1fr}
+  .band-grid{grid-template-columns:repeat(2,1fr)}
+  .mockup-body{grid-template-columns:1fr}
+  .sidebar{display:none}
+  .nav-links{display:none}
+}
+@media(max-width:600px){
+  nav{padding:0 20px}
+  .hero{padding:130px 24px 80px}
+  .sec{padding:80px 24px}
+  .band{padding:60px 24px}
+  .cta-sec{padding:80px 24px 120px}
+  .cta-card{padding:40px 24px}
+  footer{padding:40px 24px;flex-direction:column;text-align:center}
+  .ft-links{justify-content:center;flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="page">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-bg"></div>
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity=".92"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" opacity=".65"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" opacity=".42"/></svg>
+    </div>
+    <span class="logo-name">Aura</span>
+  </a>
+  <div class="nav-links">
+    <a href="#">Product</a>
+    <a href="#">Solutions</a>
+    <a href="#">Pricing</a>
+    <a href="#">Blog</a>
+    <a href="#">Docs</a>
+  </div>
+  <div class="nav-end">
+    <a href="#" class="btn-ghost">Sign in</a>
+    <a href="#" class="btn-nav">Get started <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">
+    <div class="badge-dot"></div>
+    Introducing Aura 2.0 — Now Generally Available
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </div>
+  <h1>
+    <span class="h1-white">Intelligence that</span>
+    <span class="h1-blue">moves with you</span>
+  </h1>
+  <p class="hero-sub">Aura brings next-generation AI capabilities directly into your workflow. Beautifully integrated, effortlessly powerful, built for teams that move fast.</p>
+  <div class="hero-cta">
+    <a href="#" class="btn-hero">Start building free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    <a href="#" class="btn-outline">See a demo <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="currentColor"/></svg></a>
+  </div>
+
+  <!-- DASHBOARD MOCKUP -->
+  <div class="mockup-wrap">
+    <div class="mockup-bloom"></div>
+    <div class="mockup">
+      <div class="mockup-bar">
+        <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div class="bar-title">Aura Dashboard — Analytics Overview</div>
+      </div>
+      <div class="mockup-body">
+        <div class="sidebar">
+          <div class="si on"><div class="si-ic"></div>Overview</div>
+          <div class="si"><div class="si-ic"></div>Analytics</div>
+          <div class="si"><div class="si-ic"></div>AI Models</div>
+          <div class="si"><div class="si-ic"></div>Pipelines</div>
+          <div class="si"><div class="si-ic"></div>Team</div>
+          <div class="si"><div class="si-ic"></div>Settings</div>
+        </div>
+        <div class="mcontent">
+          <div class="stats-row">
+            <div class="sc"><div class="sc-l">Requests</div><div class="sc-v">2.4M</div><div class="sc-c">↑ 12.4%</div></div>
+            <div class="sc"><div class="sc-l">Latency</div><div class="sc-v">48ms</div><div class="sc-c">↓ 8.2%</div></div>
+            <div class="sc"><div class="sc-l">Accuracy</div><div class="sc-v">99.7%</div><div class="sc-c">↑ 0.3%</div></div>
+          </div>
+          <div class="chart-area">
+            <div class="chart-fog"></div>
+            <div class="bar" style="height:44%;animation-delay:.04s"></div>
+            <div class="bar" style="height:61%;animation-delay:.08s"></div>
+            <div class="bar" style="height:37%;animation-delay:.12s"></div>
+            <div class="bar" style="height:76%;animation-delay:.16s"></div>
+            <div class="bar" style="height:54%;animation-delay:.20s"></div>
+            <div class="bar" style="height:88%;animation-delay:.24s"></div>
+            <div class="bar" style="height:70%;animation-delay:.28s"></div>
+            <div class="bar" style="height:92%;animation-delay:.32s"></div>
+            <div class="bar" style="height:64%;animation-delay:.36s"></div>
+            <div class="bar" style="height:83%;animation-delay:.40s"></div>
+            <div class="bar" style="height:77%;animation-delay:.44s"></div>
+            <div class="bar" style="height:96%;animation-delay:.48s;background:linear-gradient(180deg,rgba(100,178,255,.85),rgba(28,60,210,.42))"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<div class="band">
+  <div class="band-grid">
+    <div><div class="bn">10M+</div><div class="bd">Developers building with Aura</div></div>
+    <div><div class="bn">99.9%</div><div class="bd">Uptime SLA globally</div></div>
+    <div><div class="bn">3x</div><div class="bd">Faster than traditional models</div></div>
+    <div><div class="bn">180+</div><div class="bd">Countries served worldwide</div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="sec reveal">
+  <div class="sec-tag">Capabilities</div>
+  <h2 class="sec-h">Everything you need.<br>Nothing you don't.</h2>
+  <p class="sec-p">Built from the ground up for performance, precision, and elegance. Every feature designed with intention.</p>
+  <div class="feat-grid">
+    <div class="feat reveal">
+      <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+      <h3 class="feat-h">Real-time Inference</h3>
+      <p class="feat-p">Sub-50ms response times at any scale. Our distributed edge network ensures your AI is always fast, always reliable, everywhere.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <h3 class="feat-h">Multi-modal AI</h3>
+      <p class="feat-p">Text, image, audio, and video — unified under a single intelligent API. One integration, unlimited possibilities across every format.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3 class="feat-h">Enterprise Security</h3>
+      <p class="feat-p">SOC 2 Type II, GDPR, HIPAA compliant. Your data never trains our models. Privacy by design, without compromise.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+      <h3 class="feat-h">Infinite Scale</h3>
+      <p class="feat-p">From prototype to production in minutes. Aura scales automatically with your traffic — zero configuration, zero cold starts.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <h3 class="feat-h">Intelligent Analytics</h3>
+      <p class="feat-p">Deep insights into model performance, usage patterns, and business impact. Beautiful dashboards, zero configuration required.</p>
+    </div>
+    <div class="feat reveal">
+      <div class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+      <h3 class="feat-h">API-first Platform</h3>
+      <p class="feat-p">Clean, versioned REST and GraphQL APIs. SDKs for every major language. Integrate in minutes, not months.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INTEGRATIONS -->
+<div class="int-sec reveal">
+  <div class="sec-tag" style="margin-bottom:14px">Integrations</div>
+  <h2 class="sec-h" style="font-size:clamp(28px,4vw,40px);margin-bottom:14px">Works with your stack</h2>
+  <p class="sec-p">Connect Aura to the tools your team already loves.</p>
+  <div class="int-grid">
+    <div class="chip"><div class="chip-dot"></div>Vercel</div>
+    <div class="chip"><div class="chip-dot"></div>GitHub</div>
+    <div class="chip"><div class="chip-dot"></div>Slack</div>
+    <div class="chip"><div class="chip-dot"></div>Stripe</div>
+    <div class="chip"><div class="chip-dot"></div>Notion</div>
+    <div class="chip"><div class="chip-dot"></div>Linear</div>
+    <div class="chip"><div class="chip-dot"></div>Figma</div>
+    <div class="chip"><div class="chip-dot"></div>AWS</div>
+    <div class="chip"><div class="chip-dot"></div>Postgres</div>
+    <div class="chip"><div class="chip-dot"></div>Next.js</div>
+    <div class="chip"><div class="chip-dot"></div>React</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="sec reveal">
+  <div class="sec-tag">Testimonials</div>
+  <h2 class="sec-h" style="margin-bottom:52px">Loved by builders</h2>
+  <div class="testi-grid">
+    <div class="testi reveal">
+      <p class="testi-q">"Aura changed how our entire team thinks about AI. The latency is unreal — we went from 400ms to under 50ms overnight. It's the infrastructure we always wished existed."</p>
+      <div class="testi-author"><div class="avatar">AK</div><div><div class="av-name">Alex Kim</div><div class="av-role">CTO at Raycast</div></div></div>
+    </div>
+    <div class="testi reveal">
+      <p class="testi-q">"The developer experience is on another level. Clean APIs, incredible docs, and a team that actually cares. We shipped our AI feature in a weekend instead of three months."</p>
+      <div class="testi-author"><div class="avatar">SL</div><div><div class="av-name">Sara Lin</div><div class="av-role">Head of Eng, Loom</div></div></div>
+    </div>
+    <div class="testi reveal">
+      <p class="testi-q">"We evaluated every major AI platform. Aura won on every dimension — performance, price, DX, and reliability. It's not even close. This is what enterprise AI should feel like."</p>
+      <div class="testi-author"><div class="avatar">MR</div><div><div class="av-name">Marcus Reid</div><div class="av-role">VP Eng at Mercury</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-bloom"></div>
+  <div class="cta-card reveal">
+    <h2 class="cta-h">Ready to build<br>the future?</h2>
+    <p class="cta-p">Join 10 million developers and companies already using Aura to power their AI applications.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-hero">Start for free <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#" class="btn-outline">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#" style="text-decoration:none">
+    <div class="logo-mark" style="width:26px;height:26px;border-radius:8px"><svg viewBox="0 0 24 24" fill="none" style="width:13px;height:13px"><path d="M12 2L2 7l10 5 10-5-10-5z" fill="white" opacity=".92"/><path d="M2 17l10 5 10-5" stroke="white" stroke-width="2" opacity=".65"/><path d="M2 12l10 5 10-5" stroke="white" stroke-width="2" opacity=".42"/></svg></div>
+    <span style="font-size:15px;font-weight:700;color:rgba(195,218,255,.72)">Aura</span>
+  </a>
+  <div class="ft-links">
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Security</a><a href="#">Status</a><a href="#">Docs</a>
+  </div>
+  <div class="ft-copy">© 2027 Aura AI, Inc. All rights reserved.</div>
+</footer>
+
+</div><!-- /page -->
+
+<script>
+/* ── CINEMATIC BACKGROUND ── */
+(function(){
+  const canvas = document.getElementById('bg');
+  const ctx = canvas.getContext('2d');
+  let W=0,H=0,grain=null;
+
+  function buildGrain(){
+    const g=document.createElement('canvas');
+    g.width=g.height=512;
+    const gx=g.getContext('2d');
+    const img=gx.createImageData(512,512);
+    const d=img.data;
+    for(let i=0;i<d.length;i+=4){
+      const v=Math.random()*255|0;
+      d[i]=d[i+1]=d[i+2]=v;
+      d[i+3]=(Math.random()*22)|0;
+    }
+    gx.putImageData(img,0,0);
+    grain=g;
+  }
+
+  function resize(){
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+    if(!grain)buildGrain();
+  }
+
+  // [bx,by,r, R,G,B, a, sx,sy, px,py]
+  const ORBS=[
+    [.50,1.00,.82, 14,62,245,.18, .000168,.000128, 0.00,0.52],
+    [.84,.90,.54,  58,128,255,.10,.000238,.000188, 3.14,1.57],
+    [.14,.66,.48,   5,32,182,.08,.000198,.000158, 1.57,3.14],
+    [.50,.50,1.22,  3,10, 62,.055,.000088,.000070,0.78,4.71],
+    [.90,-.08,.38,198,218,255,.025,.000138,.000106,2.20,0.95],
+    [.05,.92,.42,  22,76,212,.065,.000178,.000138,3.77,2.51],
+    [.50,.28,.32,  28,96,255,.042,.000152,.000122,0.40,1.22],
+  ];
+  const STREAKS=[
+    [.00,.40,-.036,.70,.010,.000068],
+    [.34,.58,-.020,.58,.007,.000055],
+    [.67,.32,-.052,.50,.008,.000082],
+    [.18,.72,-.028,.46,.006,.000060],
+  ];
+
+  function orb(o,t){
+    const[bx,by,br,R,G,B,a,sx,sy,px,py]=o;
+    const x=(bx+Math.sin(t*sx+px)*.12)*W;
+    const y=(by+Math.cos(t*sy+py)*.09)*H;
+    const r=br*Math.min(W,H)*.92;
+    const al=a*(0.80+0.20*Math.sin(t*.000108+px));
+    const g=ctx.createRadialGradient(x,y,0,x,y,r);
+    g.addColorStop(0,  `rgba(${R},${G},${B},${al.toFixed(4)})`);
+    g.addColorStop(.36,`rgba(${R},${G},${B},${(al*.36).toFixed(4)})`);
+    g.addColorStop(1,  `rgba(${R},${G},${B},0)`);
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
+  }
+
+  function streak(s,t){
+    const[prog,by,angle,lf,op,spd]=s;
+    const ph=((t*spd+prog)%1+1)%1;
+    const ease=Math.sin(ph*Math.PI);
+    if(ease<.015)return;
+    const x0=(ph-.18)*W*1.55-W*.22;
+    const len=lf*W;
+    ctx.save();
+    ctx.globalAlpha=op*ease;
+    ctx.translate(x0,by*H);ctx.rotate(angle);
+    const g=ctx.createLinearGradient(0,0,len,0);
+    g.addColorStop(0,'rgba(140,195,255,0)');
+    g.addColorStop(.2,'rgba(162,212,255,.72)');
+    g.addColorStop(.5,'rgba(206,228,255,1)');
+    g.addColorStop(.8,'rgba(162,212,255,.72)');
+    g.addColorStop(1,'rgba(140,195,255,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,-.85,len,1.7);
+    ctx.restore();
+  }
+
+  function drawGrain(){
+    if(!grain)return;
+    const sz=grain.width;
+    const ox=(Math.random()*sz*.5)|0,oy=(Math.random()*sz*.5)|0;
+    ctx.save();ctx.globalAlpha=.034;ctx.globalCompositeOperation='screen';
+    for(let x=-ox;x<W+sz;x+=sz)for(let y=-oy;y<H+sz;y+=sz)ctx.drawImage(grain,x,y);
+    ctx.restore();
+  }
+
+  function vignette(){
+    const cx=W*.5,cy=H*.5,r=Math.sqrt(cx*cx+cy*cy)*1.05;
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,r);
+    g.addColorStop(0,'rgba(0,0,0,0)');
+    g.addColorStop(.42,'rgba(0,0,0,0)');
+    g.addColorStop(.72,'rgba(0,0,0,0.22)');
+    g.addColorStop(1,'rgba(0,0,0,0.68)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  }
+
+  function frame(t){
+    ctx.fillStyle='#050508';ctx.fillRect(0,0,W,H);
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    for(const o of ORBS)orb(o,t);
+    for(const s of STREAKS)streak(s,t);
+    drawGrain();
+    ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    vignette();
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize',resize);
+  resize();
+  requestAnimationFrame(frame);
+})();
+
+/* ── SCROLL REVEAL ── */
+const ro=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+},{threshold:.10,rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+</script>
+</body>
+</html>

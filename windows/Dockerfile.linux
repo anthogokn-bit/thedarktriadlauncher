@@ -1,0 +1,45 @@
+# Ready-to-go Linux build der Dark Tides Launcher in einem Container.
+# Erzeugt das Linux-Binary + AppImage + .deb unter /out.
+#
+#   docker build -f Dockerfile.linux -t tdt-linux .
+#   docker create --name tdt tdt-linux
+#   docker cp tdt:/out ./dist-linux
+#   docker rm tdt
+#
+# Danach liegen in ./dist-linux:
+#   thedarktides-launcher            (rohes ELF, braucht webkit2gtk-4.1)
+#   *.AppImage                       (portabel, doppelklickbar)
+#   *.deb                            (apt install ./*.deb)
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y \
+        libwebkit2gtk-4.1-dev \
+        libgtk-3-dev \
+        libayatana-appindicator3-dev \
+        librsvg2-dev \
+        patchelf \
+        build-essential \
+        libssl-dev libxdo-dev \
+        curl wget file ca-certificates git \
+    && rm -rf /var/lib/apt/lists/*
+
+# Rust (stable) + Tauri CLI v2.
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+RUN cargo install tauri-cli --version "^2" --locked
+
+WORKDIR /app
+COPY . .
+
+# Rohes Binary zuerst (garantiert lauffähig), dann die Bundles.
+RUN cargo build --release --bin thedarktides-launcher
+RUN cargo tauri build --bundles appimage,deb || true
+
+RUN mkdir -p /out \
+    && cp target/release/thedarktides-launcher /out/ \
+    && find target/release/bundle -type f \( -name '*.AppImage' -o -name '*.deb' \) \
+         -exec cp {} /out/ \; || true \
+    && ls -lah /out
+
+CMD ["bash", "-lc", "ls -lah /out"]

@@ -1,0 +1,93 @@
+{
+  "embeds": [
+    {
+      "description": "## 💸 Support The Dark Tides\nDonations keep our server running and help us provide you almost every new drink. Only donate through the official links below.\n\n> ⚠️ If any staff member asks for donations through **personal links**, report them to an Admin immediately.",
+      "color": 2829099,
+      "image": {
+        "url": "https://i.imgur.com/5rXMsJz.gif"
+      }
+    },
+    {
+      "author": {
+        "name": "PAYPAL 🌎"
+      },
+      "description": "• Open your DMs to receive the invite link.\n• Verification is **manually done** — thank you for your patience.\n• Censor personal info on receipts but **leave a note** so we verify you faster.",
+      "color": 3900909
+    },
+    {
+      "author": {
+        "name": "KO-FI 🔥"
+      },
+      "description": "• One-time or recurring support.\n• Verification is **manually done** — thank you for your patience.\n\n**https://ko-fi.com/thedarktides**",
+      "color": 16729344
+    },
+    {
+      "author": {
+        "name": "PATREON 🌎"
+      },
+      "description": "• Monthly support with exclusive perks.\n• Verification is **manually done** — thank you for your patience.\n\n**https://www.patreon.com/thedarktides**",
+      "color": 16711720
+    },
+    {
+      "author": {
+        "name": "🎮 STEAM Wallet Code"
+      },
+      "description": "The code must have a **minimum value of $1** and **any currency from ASIA region only**.\n\n**Supported currencies:**\n`IDR` `PHP` `JPY` `INR` `MYR` `SGD` `THB` `TWD` `HKD` `KRW` `VND` and similar.\n\nPlease DM <@1289184896295768077> when you send the code. 🎟️",
+      "color": 3066993
+    },
+    {
+      "author": {
+        "name": "🗃️ STEAM Trade Items"
+      },
+      "description": "We only accept **CS2 Cases**, **TF2 Keys**, **high value skins**, or **high value trading cards** to simplify trading.\n\n• Items must be worth at least **$2** after the **15% Valve Transaction Fee** on marketplace sales.\n• Please include your **Discord username** when sending the trade!",
+      "color": 3066993
+    },
+    {
+      "author": {
+        "name": "🎁 Gifting Premium to Another Member?"
+      },
+      "description": "Specify that your donation is a **GIFT** for another member to avoid confusion during verification.\n\n**Example:** `Gifting donation for @Username`",
+      "color": 10181046,
+      "footer": {
+        "text": "The Dark Tides • Thank you for your support! 🌊"
+      }
+    }
+  ],
+  "components": [
+    {
+      "type": 1,
+      "components": [
+        {
+          "type": 2,
+          "style": 5,
+          "label": "💰 PayPal",
+          "url": "https://paypal.com"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "☕ Ko-Fi",
+          "url": "https://ko-fi.com/thedarktides"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🎭 Patreon",
+          "url": "https://www.patreon.com/thedarktides"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🎮 Steam Inventory",
+          "url": "https://steamcommunity.com/id/TheDarkTides/inventory/"
+        },
+        {
+          "type": 2,
+          "style": 5,
+          "label": "🔗 Steam Trade",
+          "url": "https://steamcommunity.com/id/TheDarkTides/tradeoffers/"
+        }
+      ]
+    }
+  ]
+}

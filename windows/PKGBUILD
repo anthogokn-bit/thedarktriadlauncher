@@ -1,0 +1,55 @@
+# Maintainer: The Dark Tides
+# Arch / CachyOS Paket für den Dark Tides Launcher (native Rust-Download-Engine).
+#
+# Bauen & installieren — AUS DEM REPO-ROOT (der Ordner mit dieser PKGBUILD):
+#   makepkg -si
+#
+# Erzeugt /usr/bin/the-dark-tides-launcher + Desktop-Eintrag + Icon.
+# Danach im Anwendungsmenü als "The Dark Tides" oder im Terminal:
+#   the-dark-tides-launcher
+pkgname=the-dark-tides-launcher
+pkgver=1.1.0
+pkgrel=1
+pkgdesc="The Dark Tides game launcher — native Rust depot downloader (no .NET)"
+arch=('x86_64')
+url="https://github.com/"
+license=('custom')
+# Laufzeit-Abhängigkeiten (WebKitGTK 4.1 = Tauri-2-Webview).
+depends=('webkit2gtk-4.1' 'gtk3' 'libayatana-appindicator' 'librsvg' 'openssl')
+makedepends=('rust' 'cargo')
+options=('!strip' '!lto')
+
+# Wir bauen die Quellen, die NEBEN dieser PKGBUILD liegen (lokaler Checkout),
+# statt einen Tarball herunterzuladen.
+build() {
+  cd "$startdir"
+  export RUSTUP_TOOLCHAIN=stable
+  export CARGO_TARGET_DIR="$startdir/target"
+  cargo build --release --locked --bin thedarktides-launcher
+}
+
+package() {
+  cd "$startdir"
+
+  install -Dm755 "target/release/thedarktides-launcher" \
+    "$pkgdir/usr/bin/the-dark-tides-launcher"
+
+  # Icon (128px) ins hicolor-Theme.
+  if [ -f "icons/128x128.png" ]; then
+    install -Dm644 "icons/128x128.png" \
+      "$pkgdir/usr/share/icons/hicolor/128x128/apps/the-dark-tides.png"
+  fi
+
+  # Desktop-Eintrag.
+  install -dm755 "$pkgdir/usr/share/applications"
+  cat > "$pkgdir/usr/share/applications/the-dark-tides.desktop" <<'EOF'
+[Desktop Entry]
+Name=The Dark Tides
+Comment=Game launcher (native Steam depot downloader)
+Exec=the-dark-tides-launcher
+Icon=the-dark-tides
+Terminal=false
+Type=Application
+Categories=Game;
+EOF
+}
