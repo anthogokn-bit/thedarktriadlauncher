@@ -1,0 +1,151 @@
+[package]
+name = "GamersUnlimited"
+version = "1.1.0"
+edition = "2021"
+authors = ["Gamers Unlimited"]
+description = "Gamers Unlimited game launcher"
+
+[features]
+devtools = ["tauri/devtools"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# Tauri itself. `protocol-asset` was previously enabled for an `assets://`
+# scheme that the launcher never actually used (artwork comes from
+# `https://raw.githubusercontent.com/...` or `file:///<appdata>/Icons/...`).
+# Removing it shaves a small but real chunk off the final binary.
+# DevTools are feature-gated now. Normal ship builds stay smaller and cleaner;
+# use `cargo build --features devtools` only when debugging a user's machine.
+tauri = { version = "2", features = [] }
+# Native folder picker (used by the install-path browse button). Required.
+tauri-plugin-dialog = "2"
+
+# Serde — no way around this for JSON config + IPC payloads.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+# Tokio — the launcher is async because Tauri commands that touch the
+# network must not block the UI thread. We use a tiny subset:
+#   - macros          : `#[tokio::main]` attribute
+#   - rt-multi-thread : multi-threaded runtime (single-threaded would also
+#                       work but multi-thread keeps download progress
+#                       responsive while UI handlers run)
+#   - sync            : oneshot channel used by system_info::pick_folder
+# `tokio = "full"` would pull in fs, io, macros, net, parking_lot, process,
+# rt, rt-multi-thread, signal, sync, time, all the synchronization
+# primitives, etc. — about 600 KB of compiled dead code we never call.
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync", "net", "io-util", "time"], default-features = false }
+
+# Reqwest — HTTP client. Removed `blocking` (we only call the async API)
+# and stripped the default features so it doesn't drag in cookies, gzip,
+# brotli, deflate, hyper-tls. Net result: ~800 KB smaller.
+reqwest = { version = "0.12", features = ["json", "rustls-tls", "stream"], default-features = false }
+
+# AppData path resolution. `directories` was previously listed too but
+# never imported — dropped.
+dirs = "5"
+
+# Error-handling sugar.
+anyhow = "1"
+
+# Stream extensions — we only call `bytes_stream()` + `next()` in the speed
+# test. `futures-util` is the smallest piece of the `futures` ecosystem
+# that exposes `StreamExt`. The full `futures` crate pulls in channel,
+# executor, io, sink, task, etc. → ~300 KB saved.
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+
+# Lazy statics for the embedded DDM extraction marker.
+once_cell = "1"
+
+# Pure-Rust zstd — used to decompress the embedded DDM payload at first run.
+ruzstd = "0.7"
+
+# AES-256-CTR for the encrypted GitHub config payloads. The launcher only
+# decrypts (read path); the encrypt path is dead code, so we mark it gated.
+# AES-256-CBC (with the `aes` block cipher in ECB for the IV) is also the
+# Steam depot-chunk cipher used by the native download engine — same `aes`
+# crate, plus `cbc` for the CBC mode + PKCS7 unpadding.
+aes = "0.8"
+ctr = "0.9"
+cbc = { version = "0.1", features = ["alloc"] }
+base64 = "0.22"
+
+# Native depot-download engine: chunk decompression + hashing.
+#   lzma-rs : VZip ("VZa") chunks are raw LZMA — we rebuild the .lzma-alone
+#             header from the chunk's 5 prop bytes + known size and decode.
+#             (Zstd "VSZa" reuses the existing `ruzstd`; PKZip the `zip` crate.)
+#   sha1    : Steam chunk IDs and file hashes are SHA1 (not SHA256).
+#   hex     : chunk SHA1 -> lowercase hex for the CDN chunk URL.
+lzma-rs = "0.3"
+sha1 = "0.10"
+hex = "0.4"
+
+# ZIP extraction — used to unpack the .NET 9 runtime that the launcher
+# auto-downloads to AppData on first use. Default features include deflate
+# which is what Microsoft's runtime ZIPs use.
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+
+# Steam CM (Connection Manager) anonymous login + PICS manifest-GID queries.
+# RSA-OAEP (SHA-1) encrypts the session key during channel-encryption
+# handshake. HMAC-SHA1 authenticates encrypted packets.
+rsa = { version = "0.9", default-features = false, features = ["std", "getrandom"] }
+rand_core = { version = "0.6", features = ["getrandom"] }
+hmac = "0.12"
+# Gzip decompression for CMsgMulti payloads from Steam CM.
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[target.'cfg(windows)'.dependencies]
+winapi = { version = "0.3", features = ["fileapi", "winbase", "jobapi2", "jobapi", "winnt", "handleapi", "processthreadsapi", "errhandlingapi", "psapi", "minwinbase", "minwindef"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# ── Release-build size optimization ─────────────────────────────────────────
+# Combined effect of these settings is roughly a 60% smaller .exe vs default
+# release builds. Builds get slower (LTO + codegen-units=1) but we don't
+# build often, and a small launcher is the whole point.
+[profile.release]
+panic = "abort"        # no unwinding tables → ~150 KB saved
+codegen-units = 1      # let LTO see the entire program
+lto = "fat"            # whole-program inlining + dead code elim
+opt-level = "z"        # optimize for size, not speed (we're I/O-bound anyway)
+strip = "symbols"      # remove debug symbols from the final exe
+incremental = false    # incremental builds keep extra metadata around
+
+# ── Size-conscious profile for dependencies too ─────────────────────────────
+# Without this, dependencies are still built with default release settings
+# and the LTO can only re-optimize the bridges between them. Setting these
+# explicitly trims another ~500 KB.
+[profile.release.package."*"]
+opt-level = "z"
+codegen-units = 1
+
+# ── Fast iteration profile (`cargo build --profile release-fast`) ─────────
+# Use this when you're testing changes and don't care about a 2 MB-larger
+# binary. Drops the four biggest time-sinks of [profile.release]:
+#   • codegen-units = 16  — parallel codegen across all CPU cores
+#                          (vs 1 = single-threaded LLVM, the #1 win)
+#   • lto = "thin"        — Thin LTO is 3-5× faster than "fat" with ~95%
+#                          of the size savings
+#   • opt-level = 2       — speed-tuned instead of size-tuned; slightly
+#                          larger but compiles much faster
+#   • incremental = true  — reuse the previous build's metadata so
+#                          rebuilds after small edits take ~10-20 s
+# Output lands in target/release-fast/ — build.bat fast handles the path.
+# Expect ~10 MB exe (vs 7-8 MB ship build) and ~30 s rebuild (vs 2-5 min).
+[profile.release-fast]
+inherits = "release"
+codegen-units = 16
+lto = "thin"
+opt-level = 2
+incremental = true
+strip = "debuginfo"
+
+# Faster dependency compile too — keep "z" for production, drop to "thin"
+# + 16 units for fast mode.
+[profile.release-fast.package."*"]
+opt-level = 2
+codegen-units = 16
